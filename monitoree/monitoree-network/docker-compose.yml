@@ -9,7 +9,7 @@ services:
   
   # https://github.com/AthennaMind/opnsense-exporter
   opnsense-exporter:
-    image: ghcr.io/athennamind/opnsense-exporter:0.0.19@sha256:e1f79c770dba7d3165e12836e4b6f849be93a8b2a25116b7ea11c5da8c3ad2db
+    image: ghcr.io/athennamind/opnsense-exporter:0.0.23@sha256:0f799a18fe3d673b7db8f415a4bbc473cf651578dc28856077c50d07524a41f0
     container_name: opensense-exporter
     restart: unless-stopped
     command:
