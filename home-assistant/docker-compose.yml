@@ -41,7 +41,7 @@ services:
       - homepage.instance.internal.description=Open source message broker 
 
   esphome:
-    image: esphome/esphome:2026.4@sha256:48e21a6760837a14ec1bdc940b431dcbb73786a15afe8ec45f791997c10612a3
+    image: esphome/esphome:2026.11@sha256:db95cae8ee4a6a7dc26c3df34b9b3a5fa53d0ca6eebe63ce4b755fc1f65c9024
     container_name: esphome
     restart: unless-stopped
     volumes:
