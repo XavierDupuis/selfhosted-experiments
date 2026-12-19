@@ -54,6 +54,10 @@ services:
       ### https://github.com/PascalMinder/geoblock
       - --experimental.plugins.geoblock.moduleName=github.com/PascalMinder/geoblock
       - --experimental.plugins.geoblock.version=v0.3.9
+      ## Crowdsec
+      ### https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+      - "--experimental.plugins.bouncer.modulename=github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin"
+      - "--experimental.plugins.bouncer.version=v1.8.5"
 
       # Dynamic Configuration
       ## Docker provider
