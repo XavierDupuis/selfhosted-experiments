@@ -43,7 +43,7 @@ services:
       - --metrics.prometheus.entryPoint=metrics
 
       # Logs
-      - --log.level=DEBUG
+      - --log.level=WARN
       - --log.filePath=/logs/debug.log
       ## Access logs
       - --accesslog=true
