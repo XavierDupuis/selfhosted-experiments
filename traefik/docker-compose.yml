@@ -14,11 +14,10 @@ services:
       ## Redirect http to https
       - --entrypoints.http.http.redirections.entryPoint.to=https
       - --entrypoints.http.http.redirections.entryPoint.scheme=https
-      ## Crowdsec
+      ## Middlwares
       - --entrypoints.http.http.middlewares=crowdsec
-      - --entrypoints.https.http.middlewares=crowdsec
-      ## Only geoblock requests to HTTPS (443) so that HTTP (80) can still be redirected to HTTPS
-      - --entrypoints.https.http.middlewares=geoblock
+      ### Only geoblock requests to HTTPS (443) so that HTTP (80) can still be redirected to HTTPS
+      - --entrypoints.https.http.middlewares=crowdsec,geoblock
       ## TLS for HTTPS entrypoint
       - --entrypoints.https.http.tls=true
       - --entrypoints.https.http.tls.certResolver=myresolver
