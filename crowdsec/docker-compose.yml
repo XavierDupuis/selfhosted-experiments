@@ -1,0 +1,34 @@
+services:
+  crowdsec:
+    image: crowdsecurity/crowdsec:v1.8.3@sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
+    container_name: crowdsec
+    restart: unless-stopped
+    ports:
+      - ${WEB_PORT:-8080}:8080
+      - ${METRICS_PORT:-6060}:6060
+      - ${APPSEC_PORT:-7422}:7422
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - COLLECTIONS=crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/linux crowdsecurity/traefik
+      - BOUNCER_KEY_traefik="${BOUNCER_KEY:?Missing variable BOUNCER_KEY}"
+    volumes:
+      - ${LOGS:?Missing variable LOGS}:/logs:ro
+      - ${DIRECTORY:?Missing variable DIRECTORY}/crowdsec/data:/var/lib/crowdsec/data/
+      - ${DIRECTORY:?Missing variable DIRECTORY}/crowdsec/conf:/etc/crowdsec/
+    healthcheck:
+      test: ["CMD", "cscli", "lapi", "status"]
+      interval: 5s
+      retries: 30
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.homepage.tls.certresolver=myresolver
+      - traefik.http.services.homepage.loadbalancer.server.port=8080
+      - homepage.instance.internal.group=Network
+      - homepage.instance.internal.name=Crowdsec
+      - homepage.instance.internal.icon=crowdsec.png
+      - homepage.instance.internal.description=Open-source IDS/IPS, WAF and bot detection with a crowdsourced blocklist of malicious IPs.
+      - homepage.instance.internal.widget.type=crowdsec
+      - homepage.instance.internal.widget.url=${HOST_URL:-http://localhost}:${WEB_PORT:-8080}
+      - homepage.instance.internal.widget.username=${USERNAME:?Missing variable USERNAME}
+      - homepage.instance.internal.widget.password=${PASSWORD:?Missing variable PASSWORD}
+      - homepage.instance.internal.widget.fields = ["alerts", "bans"]
