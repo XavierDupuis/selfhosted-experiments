@@ -28,7 +28,6 @@ services:
       - homepage.instance.internal.name=Grafana
       - homepage.instance.internal.icon=grafana.png
       - homepage.instance.internal.href=${HOST_URL:-http://localhost}:${GRAFANA_WEB_PORT:-3000}
-      - homepage.instance.public.href=https://grafana.${DOMAIN:?Missing variable DOMAIN}
       - homepage.instance.internal.description=Visualize your data, optimize your performance
       - homepage.instance.internal.widget.type=grafana
       - homepage.instance.internal.widget.url=${HOST_URL:-http://localhost}:${GRAFANA_WEB_PORT:-3000}
