@@ -1,6 +1,6 @@
 services:
   kiwix-serve:
-    image: ghcr.io/kiwix/kiwix-serve:3.8.2@sha256:acdab28186a66b51bfd4202210c6732931ea95cf41c711148a0c9770b9fcc9e1
+    image: ghcr.io/kiwix/kiwix-serve:4.0.0@sha256:7fb50a2b81e5806c63393c51d5777c71f18611b099ce90695e5cb973447a4ee3
     container_name: kiwix
     restart: unless-stopped
     ports:

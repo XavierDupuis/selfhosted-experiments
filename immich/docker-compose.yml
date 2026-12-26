@@ -1,10 +1,11 @@
 services:
   immich:
-    image: ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+    image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
     container_name: immich_server
     restart: unless-stopped
     volumes:
       - ${UPLOAD_LOCATION:?Missing variable UPLOAD_LOCATION}:/usr/src/app/upload
+      - ${IMMICH_LOCATION:?Missing variable IMMICH_LOCATION}/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     environment:
       - DB_HOSTNAME=${DB_HOSTNAME:?Missing variable DB_HOSTNAME}
@@ -32,7 +33,7 @@ services:
       - homepage.instance.internal.widget.version=2 # >= v1.118
 
   immich-machine-learning:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5
     container_name: immich_machine_learning
     restart: unless-stopped
     volumes:
@@ -45,7 +46,7 @@ services:
     restart: unless-stopped
 
   database:
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0@sha256:c570d9e1c2494f65d2a0a379a7f6df66e8441964254a30aa62cc58e8ebf1dee0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:2f889bba4bae8f4dea738d6211339cd062a9ff59793d8eeafc820e2874c4d5ed
     container_name: immich_postgres
     restart: unless-stopped
     environment:
