@@ -1,6 +1,6 @@
 services:
   samba:
-    image: dockurr/samba:4.23.10@sha256:404f91bdf317d390241a41165579cd25199f34171b44677d877c75dc40184042
+    image: dockurr/samba:4.25.4@sha256:ae1d2dc67d3d294aca50a54cba56f9a3b0bd3417089b006432b2bcb934673d93
     container_name: samba
     restart: unless-stopped
     environment:
