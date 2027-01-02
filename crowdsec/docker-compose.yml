@@ -35,7 +35,7 @@ services:
       - homepage.instance.internal.widget.fields = ["alerts", "bans"]
 
   crowdsec-ui:
-    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.16@sha256:6c73dd904caed12fa930e6beb06a04abf8d9b1811207a3c1477c5feeb99eabf9
+    image: ghcr.io/theduffman85/crowdsec-web-ui:2027.1.1@sha256:5b195115a573b66253d007132eca09a713004417423ac7bcac805b75e87f612e
     container_name: crowdsec_ui
     restart: unless-stopped
     ports:
